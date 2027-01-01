@@ -13,8 +13,8 @@ import (
 	"maunium.net/go/mautrix/bridgev2/networkid"
 	"maunium.net/go/mautrix/bridgev2/status"
 
-	"only-signal/internal/front"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/front"
+	"onlysignal/internal/signalcli"
 )
 
 // restart replaces the bridge with a new one that uses the same data.

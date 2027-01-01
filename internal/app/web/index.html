@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>only-signal</title>
+<title>OnlySignal</title>
 <style>
 :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --text:#1b1d22; --dim:#5d6470; --line:#dcdfe5; --accent:#2c5bd4; --on-accent:#fff; --good:#1b7a43; --bad:#b3261e; }
 @media (prefers-color-scheme: dark) { :root { --bg:#15171b; --card:#1e2126; --text:#e9ebef; --dim:#a0a7b4; --line:#343943; --accent:#8fb0ff; --on-accent:#101a33; --good:#6fd39b; --bad:#ff9a90; } }
@@ -268,14 +268,14 @@ function keepSection(s) {
 
 function drawTop(s) {
   const choice = (code, name) => el("button", { type: "button", lang: code, "aria-pressed": String(s.language === code), onclick: e => act(e.target, () => api("/api/language", { language: code })) }, name);
-  header.replaceChildren(el("div", { class: "head" }, el("h1", {}, "only-signal"), s ? el("div", { class: "languages" }, choice("en", "English"), choice("pl", "Polski")) : null),
+  header.replaceChildren(el("div", { class: "head" }, el("h1", {}, "OnlySignal"), s ? el("div", { class: "languages" }, choice("en", "English"), choice("pl", "Polski")) : null),
     el("p", { class: "dim" }, t("Your other chats, inside Signal.")));
 }
 
 async function refresh(force) {
   let s;
   try { s = await api("/api/state"); }
-  catch (e) { down = e instanceof TypeError; problem.textContent = down ? t("only-signal isn't running.") : e.message; return; }
+  catch (e) { down = e instanceof TypeError; problem.textContent = down ? t("OnlySignal isn't running.") : e.message; return; }
   if (down) { down = false; problem.textContent = ""; }
   const now = JSON.stringify(s);
   // Redraw only on change, and never while something is being typed.
@@ -289,7 +289,7 @@ async function refresh(force) {
 
 const polish = {
   "Your other chats, inside Signal.": "Twoje pozostałe czaty w Signalu.",
-  "only-signal isn't running.": "only-signal nie działa.",
+  "OnlySignal isn't running.": "OnlySignal nie działa.",
   "Something went wrong": "Coś poszło nie tak",
   "{name} (optional)": "{name} (opcjonalnie)",
   "The bridge needs its own Signal account, separate from yours. Signal doesn't notify you about messages from yourself, so your own account won't work.": "Mostek potrzebuje własnego konta w Signalu, innego niż Twoje. Signal nie powiadamia o wiadomościach od siebie samego, więc Twoje własne konto się nie nada.",

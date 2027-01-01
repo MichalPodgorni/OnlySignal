@@ -1,6 +1,6 @@
-<img src="docs/logo.svg" alt="Logo only-signal" width="112">
+<img src="docs/logo.svg" alt="Logo OnlySignal" width="112">
 
-# only-signal
+# OnlySignal
 
 [English](README.md) · **Polski**
 
@@ -39,12 +39,12 @@ Potrzebujesz systemd, [Go](https://go.dev/dl/) (w wersji z `go.mod`), kompilator
 
 ```sh
 ./scripts/install.sh
-only-signal open
+onlysignal open
 ```
 
 Instalator pobiera też [signal-cli](https://github.com/AsamK/signal-cli), jeśli go nie masz, i sprawdza jego sumę kontrolną.
 
-`only-signal open` otwiera w przeglądarce link, który działa jeden raz. Hasło do panelu zmienia się przy każdym uruchomieniu mostka, więc po ponownym uruchomieniu otwórz panel jeszcze raz w ten sam sposób.
+`onlysignal open` otwiera w przeglądarce link, który działa jeden raz. Hasło do panelu zmienia się przy każdym uruchomieniu mostka, więc po ponownym uruchomieniu otwórz panel jeszcze raz w ten sam sposób.
 
 ### Serwer domowy (ZimaOS, CasaOS, Docker)
 
@@ -52,13 +52,13 @@ Instalator pobiera też [signal-cli](https://github.com/AsamK/signal-cli), jeśl
 
 ### Windows
 
-Otwórz `only-signal.exe`. Pierwsze uruchomienie pobiera signal-cli i osobną kopię Javy (około 190 MB, z kontrolą sum), a potem otwiera panel sterowania. Nie zamykaj okna programu, bo to zatrzymuje mostek. Aby później wrócić do panelu, otwórz `only-signal.exe` jeszcze raz.
+Otwórz `onlysignal.exe`. Pierwsze uruchomienie pobiera signal-cli i osobną kopię Javy (około 190 MB, z kontrolą sum), a potem otwiera panel sterowania. Nie zamykaj okna programu, bo to zatrzymuje mostek. Aby później wrócić do panelu, otwórz `onlysignal.exe` jeszcze raz.
 
 - Windows może ostrzec przed nieznanym wydawcą, bo plik nie jest podpisany.
-- Aby program uruchamiał się razem z Windows, naciśnij Win+R, wpisz `shell:startup` i umieść tam skrót do `only-signal.exe`.
-- Ustawienia są w `%AppData%\only-signal`, a dane kont w `%LocalAppData%\only-signal`.
+- Aby program uruchamiał się razem z Windows, naciśnij Win+R, wpisz `shell:startup` i umieść tam skrót do `onlysignal.exe`.
+- Ustawienia są w `%AppData%\onlysignal`, a dane kont w `%LocalAppData%\onlysignal`.
 
-Aby samodzielnie zbudować program w Windows, zainstaluj Go i kompilator C, na przykład [MinGW-w64](https://www.mingw-w64.org/), a potem uruchom `go build -tags goolm ./cmd/only-signal`.
+Aby samodzielnie zbudować program w Windows, zainstaluj Go i kompilator C, na przykład [MinGW-w64](https://www.mingw-w64.org/), a potem uruchom `go build -tags goolm ./cmd/onlysignal`.
 
 ### Android i iPhone
 
@@ -140,7 +140,7 @@ Otwórz panel sterowania. Powie Ci, gdy:
 - **Konto bota jest nieosiągalne**, na przykład gdy komputer wystartował bez internetu. Mostek próbuje dalej i sam wraca do pracy.
 - **Sieć Cię odłączyła.** Dostajesz o tym też wiadomość w Signalu, tak samo jak wtedy, gdy sieć nie odpowiada od 15 minut.
 
-Możesz też uruchomić w terminalu `only-signal status`. Kończy się kodem błędu, jeśli coś jest nie tak, a `--json` daje wynik czytelny dla innych programów. Numery telefonów i nazwy kont są w nim pominięte.
+Możesz też uruchomić w terminalu `onlysignal status`. Kończy się kodem błędu, jeśli coś jest nie tak, a `--json` daje wynik czytelny dla innych programów. Numery telefonów i nazwy kont są w nim pominięte.
 
 Gdy Signal jest nieosiągalny, mostek próbuje wysłać każdą wiadomość przez 15 minut. Potem zostaje tylko w oryginalnej aplikacji, a gdy Signal znów działa, bot mówi, do których czatów zajrzeć.
 
@@ -152,14 +152,14 @@ Informacje o niedostarczonych wiadomościach przychodzą w Twoim własnym czacie
 
 ## Wiadomości z własnych skryptów
 
-Gdy mostek działa, `only-signal tell "Kopia zapasowa gotowa"` sprawia, że bot wysyła Ci ten tekst w Signalu.
+Gdy mostek działa, `onlysignal tell "Kopia zapasowa gotowa"` sprawia, że bot wysyła Ci ten tekst w Signalu.
 
 ## Gdzie co jest
 
 | | |
 |---|---|
-| `~/.config/only-signal/config.yaml` | Ustawienia |
-| `~/.local/share/only-signal/` | Klucze kont, bazy danych, zdjęcia kontaktów |
+| `~/.config/onlysignal/config.yaml` | Ustawienia |
+| `~/.local/share/onlysignal/` | Klucze kont, bazy danych, zdjęcia kontaktów |
 
 W Linuksie usługa może zapisywać tylko w tych dwóch folderach i nie ma dostępu do Twoich kluczy SSH i GPG ani do profilu Firefoksa. Jeśli przeniesiesz foldery opcją `--config` lub `--data`, zmień też `ReadWritePaths` w pliku usługi.
 
@@ -167,7 +167,7 @@ Folder z danymi daje pełny dostęp do Twoich kont. Nigdy go nie udostępniaj an
 
 To, co mostek przechowuje o wiadomości, jest usuwane po 60 dniach. Zmienisz to jednym suwakiem na dole panelu, wspólnym dla wszystkich sieci: od 7 dni do „nigdy”. Z Signala i oryginalnych aplikacji nic nie znika. Najnowsza wiadomość każdego czatu zostaje, bo od niej mostek zaczyna po przerwie.
 
-Logi: `journalctl --user -u only-signal`
+Logi: `journalctl --user -u onlysignal`
 
 ## Rozwijanie programu
 

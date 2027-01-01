@@ -1,4 +1,4 @@
-// Package fetch downloads the programs only-signal needs, and unpacks them only if
+// Package fetch downloads the programs OnlySignal needs, and unpacks them only if
 // they are exactly the files this version was made for.
 package fetch
 
@@ -18,7 +18,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // Archive is a .zip or .tar.gz with everything inside one top folder.

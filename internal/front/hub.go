@@ -18,8 +18,8 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 // Names are what people call the networks.
@@ -216,7 +216,7 @@ func (h *Hub) SetBlocked(b Blocked) {
 
 var (
 	errNobody   = i18n.Error("nobody is in the Signal group")
-	errStopping = i18n.Error("only-signal was stopped")
+	errStopping = i18n.Error("OnlySignal was stopped")
 	errReplaced = i18n.Error("the bot has a new owner or a new account")
 	// How long to keep trying to deliver a message while Signal is unreachable.
 	sendPatience = 15 * time.Minute
@@ -405,7 +405,7 @@ func (h *Hub) tellCutOff(ctx context.Context) (done bool) {
 	for _, one := range cutOff {
 		lines = append(lines, fmt.Sprintf("• %s: %s, %s", h.chatName(ctx, one.Room), i18n.T(one.What), clock(time.UnixMilli(one.At), time.Now())))
 	}
-	err = h.Tell(ctx, i18n.T("⚠️ only-signal was stopped while this was on its way from you. Look in the original app whether it arrived, and do it again if not:")+"\n"+shorten(lines, i18n.N("and %d more")))
+	err = h.Tell(ctx, i18n.T("⚠️ OnlySignal was stopped while this was on its way from you. Look in the original app whether it arrived, and do it again if not:")+"\n"+shorten(lines, i18n.N("and %d more")))
 	if err != nil {
 		return false
 	}
@@ -812,7 +812,7 @@ func (h *Hub) HandleEnvelope(account string, env *signalcli.Envelope) {
 	}
 	if err := conn.failure(); err != nil {
 		// The engine would take the message and never do anything with it.
-		h.refuse(ctx, room, msg, i18n.T("this network could not be started (%s). Restarting only-signal may help.", i18n.Library(err.Error())))
+		h.refuse(ctx, room, msg, i18n.T("this network could not be started (%s). Restarting OnlySignal may help.", i18n.Library(err.Error())))
 		return
 	}
 	onlyMention := false

@@ -12,9 +12,9 @@ On ZimaOS, turn on SSH in Settings first. Then, from your computer:
 
 ```sh
 ssh user@server
-sudo mkdir -p /DATA/AppData/only-signal/config /DATA/AppData/only-signal/data
-sudo chown -R 1000:1000 /DATA/AppData/only-signal
-sudo chmod 700 /DATA/AppData/only-signal
+sudo mkdir -p /DATA/AppData/onlysignal/config /DATA/AppData/onlysignal/data
+sudo chown -R 1000:1000 /DATA/AppData/onlysignal
+sudo chmod 700 /DATA/AppData/onlysignal
 ```
 
 ## 2. Build and start it
@@ -22,9 +22,9 @@ sudo chmod 700 /DATA/AppData/only-signal
 Copy the project to the server and build it there:
 
 ```sh
-rsync -a --exclude .git --exclude /only-signal --exclude /dist ./ user@server:only-signal/
+rsync -a --exclude .git --exclude /onlysignal --exclude /dist ./ user@server:onlysignal/
 ssh user@server
-cd only-signal/packaging
+cd onlysignal/packaging
 sudo docker compose up -d --build
 ```
 
@@ -45,26 +45,28 @@ Leave out `DOCKER=...` if your user may run docker without sudo. Set up the brid
 Your accounts, Signal groups and logins can move along, so you don't have to set anything up again. **Never let both run at the same time**: two copies of the same accounts confuse Signal and WhatsApp, and can unlink them.
 
 ```sh
-systemctl --user disable --now only-signal
-rsync -a ~/.config/only-signal/config.yaml user@server:/tmp/os-config/
-rsync -a --exclude panel-token ~/.local/share/only-signal/ user@server:/tmp/os-data/
-ssh user@server 'sudo cp -a /tmp/os-config/. /DATA/AppData/only-signal/config/ &&
-  sudo cp -a /tmp/os-data/. /DATA/AppData/only-signal/data/ &&
-  sudo chown -R 1000:1000 /DATA/AppData/only-signal && rm -rf /tmp/os-config /tmp/os-data'
+systemctl --user disable --now onlysignal
+rsync -a ~/.config/onlysignal/config.yaml user@server:/tmp/os-config/
+rsync -a --exclude panel-token ~/.local/share/onlysignal/ user@server:/tmp/os-data/
+ssh user@server 'sudo cp -a /tmp/os-config/. /DATA/AppData/onlysignal/config/ &&
+  sudo cp -a /tmp/os-data/. /DATA/AppData/onlysignal/data/ &&
+  sudo chown -R 1000:1000 /DATA/AppData/onlysignal && rm -rf /tmp/os-config /tmp/os-data'
 ```
 
-Then start it on the server as in step 2. Once it works, delete the copy on your PC, since it still gives access to your accounts: `rm -rf ~/.local/share/only-signal`.
+Then start it on the server as in step 2. Once it works, delete the copy on your PC, since it still gives access to your accounts: `rm -rf ~/.local/share/onlysignal`.
 
 ## Day to day
 
 | | |
 |---|---|
-| Status | `sudo docker exec only-signal only-signal status` |
-| Logs | `sudo docker logs only-signal` |
+| Status | `sudo docker exec onlysignal onlysignal status` |
+| Logs | `sudo docker logs onlysignal` |
 | Update | Copy the new code over, then `sudo docker compose up -d --build` in `packaging` |
-| Settings | Edit `/DATA/AppData/only-signal/config/config.yaml`, then `sudo docker restart only-signal` |
-| Send yourself a message | `sudo docker exec only-signal only-signal tell "Backup finished"` |
+| Settings | Edit `/DATA/AppData/onlysignal/config/config.yaml`, then `sudo docker restart onlysignal` |
+| Send yourself a message | `sudo docker exec onlysignal onlysignal tell "Backup finished"` |
+
+Until January 2027 the program was called `only-signal`. To update from that version, first run `sudo docker stop only-signal`, `sudo docker rm only-signal` and `sudo mv /DATA/AppData/only-signal /DATA/AppData/onlysignal`.
 
 There are no desktop notifications on a server. Docker marks the container *unhealthy* when Signal or signal-cli stops working, and the ZimaOS dashboard shows it. Problems with a network still arrive as Signal messages.
 
-Back up `/DATA/AppData/only-signal` only to a place that is as private as the server. Anyone with that folder can read and send messages as you.
+Back up `/DATA/AppData/onlysignal` only to a place that is as private as the server. Anyone with that folder can read and send messages as you.

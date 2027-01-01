@@ -1,4 +1,4 @@
-module only-signal
+module onlysignal
 
 go 1.27.5
 

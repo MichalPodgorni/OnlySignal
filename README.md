@@ -1,6 +1,6 @@
-<img src="docs/logo.svg" alt="only-signal logo" width="112">
+<img src="docs/logo.svg" alt="OnlySignal logo" width="112">
 
-# only-signal
+# OnlySignal
 
 **English** · [Polski](README.pl.md)
 
@@ -39,12 +39,12 @@ You need systemd, [Go](https://go.dev/dl/) (the version in `go.mod`), a C compil
 
 ```sh
 ./scripts/install.sh
-only-signal open
+onlysignal open
 ```
 
 The installer also downloads [signal-cli](https://github.com/AsamK/signal-cli) if you don't have it, and checks it against a fixed checksum.
 
-`only-signal open` gives your browser a link that works once. The panel's password changes every time the bridge starts, so after a restart, open the panel again the same way.
+`onlysignal open` gives your browser a link that works once. The panel's password changes every time the bridge starts, so after a restart, open the panel again the same way.
 
 ### Home server (ZimaOS, CasaOS, Docker)
 
@@ -52,13 +52,13 @@ To keep it running without leaving a PC on, run it in Docker on an x86-64 home s
 
 ### Windows
 
-Open `only-signal.exe`. The first start downloads signal-cli and a private copy of Java (about 190 MB, checked against fixed checksums), then opens the control panel. Keep its window open: closing it stops the bridge. To get back to the panel later, open `only-signal.exe` again.
+Open `onlysignal.exe`. The first start downloads signal-cli and a private copy of Java (about 190 MB, checked against fixed checksums), then opens the control panel. Keep its window open: closing it stops the bridge. To get back to the panel later, open `onlysignal.exe` again.
 
 - Windows may warn about an unknown publisher, because the file isn't signed.
-- To start it with Windows, press Win+R, enter `shell:startup`, and put a shortcut to `only-signal.exe` there.
-- Settings are in `%AppData%\only-signal`, account data in `%LocalAppData%\only-signal`.
+- To start it with Windows, press Win+R, enter `shell:startup`, and put a shortcut to `onlysignal.exe` there.
+- Settings are in `%AppData%\onlysignal`, account data in `%LocalAppData%\onlysignal`.
 
-To build it yourself on Windows, install Go and a C compiler such as [MinGW-w64](https://www.mingw-w64.org/), then run `go build -tags goolm ./cmd/only-signal`.
+To build it yourself on Windows, install Go and a C compiler such as [MinGW-w64](https://www.mingw-w64.org/), then run `go build -tags goolm ./cmd/onlysignal`.
 
 ### Android and iPhone
 
@@ -141,7 +141,7 @@ Open the control panel. It tells you when:
 - **The bot's account can't be reached**, such as when the computer started without internet. The bridge keeps trying, and goes on by itself.
 - **A network disconnected you.** You also get a Signal message about this, and when a network can't be reached for 15 minutes.
 
-Or run `only-signal status` in a terminal. It ends with an error code if something is wrong, and `--json` makes it readable for other programs. It leaves out phone numbers and account names.
+Or run `onlysignal status` in a terminal. It ends with an error code if something is wrong, and `--json` makes it readable for other programs. It leaves out phone numbers and account names.
 
 While Signal can't be reached, each message is retried for 15 minutes. After that it stays only in the original app, and the bot tells you which chats to look in once Signal works again.
 
@@ -153,14 +153,14 @@ Notices about messages that weren't delivered come in your own chat with the bot
 
 ## Messages from your own scripts
 
-While the bridge is running, `only-signal tell "Backup finished"` makes the bot send you that text on Signal.
+While the bridge is running, `onlysignal tell "Backup finished"` makes the bot send you that text on Signal.
 
 ## Where things are kept
 
 | | |
 |---|---|
-| `~/.config/only-signal/config.yaml` | Settings |
-| `~/.local/share/only-signal/` | Account keys, databases, contact pictures |
+| `~/.config/onlysignal/config.yaml` | Settings |
+| `~/.local/share/onlysignal/` | Account keys, databases, contact pictures |
 
 On Linux, the service can only write to these two folders, and can't read your SSH or GPG keys or Firefox profile. If you move them with `--config` or `--data`, change `ReadWritePaths` in the service file too.
 
@@ -168,7 +168,7 @@ That data folder gives full access to your accounts. Never share it or commit it
 
 What the bridge stores about a message is deleted after 60 days. One slider at the bottom of the panel changes that for all networks, from 7 days to never. Signal and the original apps keep their messages. The newest message of each chat stays, because the bridge goes on from there after a break.
 
-Logs: `journalctl --user -u only-signal`
+Logs: `journalctl --user -u onlysignal`
 
 ## Development
 

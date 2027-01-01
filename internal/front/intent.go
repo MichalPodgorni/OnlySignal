@@ -18,7 +18,7 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // intent acts as one person: a contact, the bot, or the owner on another device.

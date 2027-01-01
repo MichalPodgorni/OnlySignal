@@ -3,7 +3,7 @@
 commands, a crash of signal-cli and a restart. signal-cli is replaced by a stand-in,
 so nobody is contacted, and everything is kept in a temporary folder.
 
-Usage: smoke.py ./only-signal"""
+Usage: smoke.py ./onlysignal"""
 import json, os, signal, socket, subprocess, sys, tempfile, time, urllib.error, urllib.request
 FAKE = r'''#!/usr/bin/env python3
 # Stand-in for signal-cli: same protocol, contacts nobody.
@@ -35,7 +35,7 @@ for line in sys.stdin:
     elif m["method"] == "send": res = {"timestamp": ts, "results": [{"type": "SUCCESS"}]}
     out({"jsonrpc": "2.0", "id": m["id"], **({"error": err} if err else {"result": res})})
 '''
-tmp = tempfile.TemporaryDirectory(prefix="only-signal-smoke-"); T = tmp.name
+tmp = tempfile.TemporaryDirectory(prefix="onlysignal-smoke-"); T = tmp.name
 with socket.socket() as s: s.bind(("127.0.0.1", 0)); PORT = s.getsockname()[1]
 B = f"http://127.0.0.1:{PORT}"
 os.mkdir(T + "/data", 0o700); os.mkfifo(T + "/inject"); open(T + "/calls", "w").close()

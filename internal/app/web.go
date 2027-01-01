@@ -20,10 +20,10 @@ import (
 	"strings"
 	"time"
 
-	"only-signal/internal/config"
-	"only-signal/internal/front"
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/config"
+	"onlysignal/internal/front"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 //go:embed web/index.html
@@ -70,7 +70,7 @@ func NewPanelToken(dataDir string) (string, error) {
 }
 
 // ErrNotRunning means no bridge answers, so the panel can't be opened.
-var ErrNotRunning = i18n.Error("only-signal isn't running. Start it with: only-signal run")
+var ErrNotRunning = i18n.Error("OnlySignal isn't running. Start it with: onlysignal run")
 
 // Proof shows that the server knows the password without sending it, so "open"
 // never hands the password to some other program that took the port.
@@ -135,7 +135,7 @@ func (a *App) Handler(token string) http.Handler {
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
 			given := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
 			if subtle.ConstantTimeCompare([]byte(given), []byte(token)) != 1 {
-				reply(w, http.StatusUnauthorized, map[string]string{"error": i18n.T("Open the panel with: only-signal open")})
+				reply(w, http.StatusUnauthorized, map[string]string{"error": i18n.T("Open the panel with: onlysignal open")})
 				return
 			}
 			ctx, in := r.Context(), map[string]string{}
@@ -171,7 +171,7 @@ func (a *App) Handler(token string) http.Handler {
 	mux.HandleFunc("POST /api/session", func(w http.ResponseWriter, r *http.Request) {
 		var in map[string]string
 		if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<12)).Decode(&in); err != nil || !a.useLaunchCode(in["code"]) {
-			reply(w, http.StatusUnauthorized, map[string]string{"error": i18n.T("This link was already used. Open the panel again with: only-signal open")})
+			reply(w, http.StatusUnauthorized, map[string]string{"error": i18n.T("This link was already used. Open the panel again with: onlysignal open")})
 			return
 		}
 		reply(w, http.StatusOK, map[string]string{"token": token})
@@ -361,7 +361,7 @@ func (a *App) linkSignal(ctx context.Context) error {
 		ctx, cancel := context.WithTimeout(a.Log.WithContext(context.Background()), 5*time.Minute)
 		defer cancel()
 		var acc signalcli.Account
-		err := a.Hub.Signal.Call(ctx, "finishLink", map[string]any{"deviceLinkUri": res.URI, "deviceName": "only-signal"}, &acc)
+		err := a.Hub.Signal.Call(ctx, "finishLink", map[string]any{"deviceLinkUri": res.URI, "deviceName": "OnlySignal"}, &acc)
 		if err == nil {
 			err = a.newAccount(ctx)
 		}
@@ -383,7 +383,7 @@ func (a *App) newAccount(ctx context.Context) error {
 		return err
 	}
 	account, _ := a.Hub.Identity()
-	err := a.Hub.Signal.Call(ctx, "updateProfile", map[string]any{"account": account.ID(), "givenName": "Only Signal"}, nil)
+	err := a.Hub.Signal.Call(ctx, "updateProfile", map[string]any{"account": account.ID(), "givenName": "OnlySignal"}, nil)
 	if err != nil {
 		a.Log.Warn().Err(err).Msg("Could not set the bot's name")
 	}

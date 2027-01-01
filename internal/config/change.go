@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // Change edits the settings in the file they came from. Only the lines that differ are
@@ -59,7 +59,7 @@ func (c *Config) Change(edit func(*Config)) error {
 			return nil
 		}
 	}
-	return i18n.Errorf("the settings file is written in a way I can't change. Do it by hand, then restart only-signal: %s", c.File)
+	return i18n.Errorf("the settings file is written in a way I can't change. Do it by hand, then restart OnlySignal: %s", c.File)
 }
 
 // same compares settings, except for the order of the networks.

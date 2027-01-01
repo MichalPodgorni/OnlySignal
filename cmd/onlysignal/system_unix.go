@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"syscall"
 
-	"only-signal/internal/config"
+	"onlysignal/internal/config"
 )
 
 const defaultCommand = "" // shows the help

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 func TestCleanNumber(t *testing.T) {

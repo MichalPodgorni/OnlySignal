@@ -17,8 +17,8 @@ import (
 	"maunium.net/go/mautrix/bridgev2/networkid"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 const goodHash = "0123456789abcdef0123456789abcdef"

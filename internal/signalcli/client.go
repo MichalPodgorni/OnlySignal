@@ -19,7 +19,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 type Envelope struct {
@@ -276,7 +276,7 @@ func (c *Client) runOnce(ctx context.Context, queue *queue) error {
 		return err
 	}
 	if err = endWithUs(cmd); err != nil {
-		c.Log.Warn().Err(err).Msg("signal-cli may keep running if only-signal crashes")
+		c.Log.Warn().Err(err).Msg("signal-cli may keep running if OnlySignal crashes")
 	}
 	c.mu.Lock()
 	c.stdin, c.pending = stdin, map[string]chan response{}

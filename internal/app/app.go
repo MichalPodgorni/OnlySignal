@@ -30,10 +30,10 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/config"
-	"only-signal/internal/front"
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/config"
+	"onlysignal/internal/front"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 // DisplayNames are the names shown to people.
@@ -108,7 +108,11 @@ func New(cfg *config.Config, log zerolog.Logger) (*App, error) {
 	if err := os.Chmod(cfg.DataDir, 0o700); err != nil {
 		return nil, err
 	}
-	store, err := front.OpenStore(filepath.Join(cfg.DataDir, "only-signal.db"))
+	file, err := storeFile(cfg.DataDir)
+	if err != nil {
+		return nil, err
+	}
+	store, err := front.OpenStore(file)
 	if err != nil {
 		return nil, err
 	}
@@ -141,6 +145,24 @@ func New(cfg *config.Config, log zerolog.Logger) (*App, error) {
 	a.Hub.OnBlocked = a.notifyBlocked
 	a.newPairCode()
 	return a, nil
+}
+
+// storeFile is the program's own database. It gets its new name here if it is from before
+// January 2027, when the program was called only-signal.
+func storeFile(dir string) (string, error) {
+	file, old := filepath.Join(dir, "onlysignal.db"), filepath.Join(dir, "only-signal.db")
+	if _, err := os.Stat(file); err == nil {
+		return file, nil
+	}
+	// The log of what isn't in the database yet goes first: if the power goes out in
+	// between, the next start finishes this, and nothing is lost.
+	for _, end := range []string{"-wal", ""} {
+		if err := os.Rename(old+end, file+end); err != nil && !errors.Is(err, os.ErrNotExist) {
+			return "", err
+		}
+	}
+	_ = os.Remove(old + "-shm") // SQLite makes a new one
+	return file, nil
 }
 
 // Run blocks until ctx ends.
@@ -195,7 +217,7 @@ func (a *App) Run(ctx context.Context) error {
 
 // notifyBlocked uses a desktop notification, as Signal is what isn't working.
 func (a *App) notifyBlocked() {
-	go a.notice(i18n.T("Messages are on hold"), i18n.T("Signal needs you to confirm something. Open the only-signal control panel."))
+	go a.notice(i18n.T("Messages are on hold"), i18n.T("Signal needs you to confirm something. Open the OnlySignal control panel."))
 }
 
 // noticeSignalDown is called every minute. When signal-cli keeps failing, such as after
@@ -208,7 +230,7 @@ func (a *App) noticeSignalDown(err error) {
 		return
 	}
 	if a.signalDown++; a.signalDown == 5 {
-		go a.notice(i18n.T("Messages are on hold"), i18n.T("signal-cli doesn't work. Open the only-signal control panel.")+"\n"+err.Error())
+		go a.notice(i18n.T("Messages are on hold"), i18n.T("signal-cli doesn't work. Open the OnlySignal control panel.")+"\n"+err.Error())
 	}
 }
 
@@ -336,6 +358,8 @@ func (a *App) addNetwork(ctx context.Context, name string, connector bridgev2.Ne
 		}
 	}
 	log := a.Log.With().Str("network", name).Logger()
+	// This name is written inside the databases, which don't open under another one. So it
+	// stays what it was when the program was called only-signal.
 	db, err := dbutil.NewFromConfig("only-signal/"+name, dbutil.Config{PoolConfig: dbutil.PoolConfig{
 		Type: "sqlite3-fk-wal", URI: "file:" + filepath.ToSlash(filepath.Join(a.Config.DataDir, name+".db")) + "?_txlock=immediate",
 		MaxOpenConns: 5, MaxIdleConns: 1,
@@ -356,7 +380,7 @@ func (a *App) addNetwork(ctx context.Context, name string, connector bridgev2.Ne
 	n.bridge = bridgev2.NewBridge("", db, log, &bridgeconfig.BridgeConfig{
 		// Connectors insist on the engine's command processor, but a message can't
 		// start with this, so it is never used. Commands are handled in commands.go.
-		CommandPrefix:         "\x00only-signal",
+		CommandPrefix:         "\x00onlysignal",
 		PrivateChatPortalMeta: true,
 		PortalEventBuffer:     64,
 		Backfill:              catchUp[name],
@@ -404,7 +428,7 @@ func (a *App) startNetwork(ctx context.Context, n *network) {
 		a.mu.Lock()
 		n.err = err
 		a.mu.Unlock()
-		go a.tell(ctx, i18n.T("⚠️ %s could not be started, so its messages don't reach you. Restarting only-signal may help.", DisplayNames[n.name])+reason(err.Error()))
+		go a.tell(ctx, i18n.T("⚠️ %s could not be started, so its messages don't reach you. Restarting OnlySignal may help.", DisplayNames[n.name])+reason(err.Error()))
 	}
 }
 

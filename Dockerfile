@@ -1,4 +1,4 @@
-# only-signal for a home server (ZimaOS, CasaOS, Unraid, plain Docker). See docs/homelab.md.
+# OnlySignal for a home server (ZimaOS, CasaOS, Unraid, plain Docker). See docs/homelab.md.
 # x86-64 only: signal-cli's Java version ships its native library only for that.
 
 FROM golang:1.27-trixie AS build
@@ -7,12 +7,12 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 ARG VERSION=dev
-RUN go build -trimpath -tags goolm -ldflags "-s -w -X main.version=$VERSION" -o /out/only-signal ./cmd/only-signal
+RUN go build -trimpath -tags goolm -ldflags "-s -w -X main.version=$VERSION" -o /out/onlysignal ./cmd/onlysignal
 
 FROM debian:trixie-slim AS signal-cli
 # The Java version of signal-cli, not the native one: the native one needs an x86-64-v3
 # processor (AVX2), which many small home servers don't have. Keep in step with
-# cmd/only-signal/system_windows.go.
+# cmd/onlysignal/system_windows.go.
 ARG SIGNAL_CLI_VERSION=0.14.11
 ARG SIGNAL_CLI_SHA256=8653c5eb2b6ca7ba7561a198142b5534b7aa082460e4080afa2968948d969c77
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
@@ -26,18 +26,18 @@ FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ffmpeg tzdata openjdk-25-jre-headless \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --uid 1000 --user-group --create-home --home-dir /home/bridge bridge \
- && mkdir -p /app/config/only-signal /app/data/only-signal \
+ && mkdir -p /app/config/onlysignal /app/data/onlysignal \
  && chown -R 1000:1000 /app
 COPY --from=signal-cli /out/signal-cli /opt/signal-cli
 RUN ln -s /opt/signal-cli/bin/signal-cli /usr/local/bin/signal-cli
-COPY --from=build /out/only-signal /usr/local/bin/only-signal
+COPY --from=build /out/onlysignal /usr/local/bin/onlysignal
 
-# Settings end up in /app/config/only-signal and accounts in /app/data/only-signal,
-# so "docker exec only-signal only-signal url" finds them without options.
+# Settings end up in /app/config/onlysignal and accounts in /app/data/onlysignal,
+# so "docker exec onlysignal onlysignal url" finds them without options.
 ENV HOME=/home/bridge XDG_CONFIG_HOME=/app/config XDG_DATA_HOME=/app/data
 USER 1000:1000
 # Marks the container unhealthy when Signal or signal-cli stops working, since the
 # desktop notification the bridge would show on a PC has nowhere to go here.
-HEALTHCHECK --interval=2m --timeout=20s --start-period=3m CMD ["only-signal", "status"]
-ENTRYPOINT ["only-signal"]
+HEALTHCHECK --interval=2m --timeout=20s --start-period=3m CMD ["onlysignal", "status"]
+ENTRYPOINT ["onlysignal"]
 CMD ["run"]

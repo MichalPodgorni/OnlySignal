@@ -12,7 +12,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 // annaDoes describes something Anna does in her chat.

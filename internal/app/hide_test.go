@@ -9,7 +9,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2"
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 // nothingShown allows the bridge to ask Signal things, but not to change or send any.

@@ -13,8 +13,8 @@ import (
 	"maunium.net/go/mautrix/bridgev2/networkid"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/front"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/front"
+	"onlysignal/internal/signalcli"
 )
 
 func init() { stopPatience = 300 * time.Millisecond }
@@ -122,7 +122,7 @@ func TestStoppingWhatComesAgainAnyway(t *testing.T) {
 func (r *rig) afterPowerCut() *front.Store {
 	r.Helper()
 	disk := r.TempDir()
-	for _, name := range []string{"only-signal.db", "only-signal.db-wal"} {
+	for _, name := range []string{"onlysignal.db", "onlysignal.db-wal"} {
 		data, err := os.ReadFile(filepath.Join(r.app.Config.DataDir, name))
 		if err == nil {
 			err = os.WriteFile(filepath.Join(disk, name), data, 0o600)
@@ -131,7 +131,7 @@ func (r *rig) afterPowerCut() *front.Store {
 			r.Fatal(err)
 		}
 	}
-	store, err := front.OpenStore(filepath.Join(disk, "only-signal.db"))
+	store, err := front.OpenStore(filepath.Join(disk, "onlysignal.db"))
 	if err != nil {
 		r.Fatal(err)
 	}

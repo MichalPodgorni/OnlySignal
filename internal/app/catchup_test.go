@@ -16,7 +16,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 // resync is what networks send for each chat after connecting again.

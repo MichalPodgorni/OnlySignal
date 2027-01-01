@@ -11,7 +11,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2/networkid"
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 func (r *rig) remembered(ids ...networkid.MessageID) (found []networkid.MessageID) {

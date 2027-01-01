@@ -11,7 +11,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"only-signal/internal/app"
+	"onlysignal/internal/app"
 )
 
 func TestStatusOfARunningBridge(t *testing.T) {

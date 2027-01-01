@@ -7,9 +7,9 @@ import (
 	"io"
 	"net/http"
 
-	"only-signal/internal/app"
-	"only-signal/internal/config"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/app"
+	"onlysignal/internal/config"
+	"onlysignal/internal/i18n"
 )
 
 // report is what "status" prints. It leaves out phone numbers, account names and the
@@ -29,7 +29,7 @@ type networkReport struct {
 	Text      string `json:"text"`
 }
 
-var errUnhealthy = i18n.Error("something needs your attention. Open the control panel with: only-signal open")
+var errUnhealthy = i18n.Error("something needs your attention. Open the control panel with: onlysignal open")
 
 func makeReport(st *app.State) report {
 	r := report{Running: true, Signal: "ok", Networks: []networkReport{}}

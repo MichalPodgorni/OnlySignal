@@ -12,7 +12,7 @@ import (
 
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 const maxMedia = 100 << 20 // Signal's own attachment limit

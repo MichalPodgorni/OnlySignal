@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 func TestCleanName(t *testing.T) {

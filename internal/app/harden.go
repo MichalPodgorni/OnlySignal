@@ -11,7 +11,7 @@ import (
 	whatsapp "go.mau.fi/mautrix-whatsapp/pkg/connector"
 	"go.mau.fi/whatsmeow/types"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // Switch is a privacy setting read from, and changeable on, the live account.

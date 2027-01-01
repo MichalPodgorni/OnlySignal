@@ -10,8 +10,8 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"only-signal/internal/app"
-	"only-signal/internal/config"
+	"onlysignal/internal/app"
+	"onlysignal/internal/config"
 )
 
 func testConfig(t *testing.T, listen string) *config.Config {

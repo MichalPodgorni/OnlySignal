@@ -19,8 +19,8 @@ import (
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/config"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/config"
+	"onlysignal/internal/signalcli"
 )
 
 type rig struct {
@@ -312,7 +312,7 @@ func TestCallLink(t *testing.T) {
 	mine := r.signal.next(t, "send").Params["message"].(string)
 	link := mine[strings.Index(mine, "https://"):]
 	theirs := <-r.net.seen
-	if !strings.HasSuffix(theirs, link) || len(link) < len("https://meet.jit.si/only-signal-")+20 {
+	if !strings.HasSuffix(theirs, link) || len(link) < len("https://meet.jit.si/onlysignal-")+20 {
 		t.Fatalf("links differ: %q and %q", mine, theirs)
 	}
 }

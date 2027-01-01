@@ -8,7 +8,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 // downUntil is a signal-cli that isn't running at first.

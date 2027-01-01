@@ -1,13 +1,13 @@
-# only-signal on a home server. See docs/homelab.md.
+# OnlySignal on a home server. See docs/homelab.md.
 #
 # The control panel listens on 127.0.0.1:8377 of the server only. Reach it from your
 # computer with scripts/remote-panel.sh, which goes through SSH.
-name: only-signal
+name: onlysignal
 services:
-  only-signal:
-    image: only-signal:latest
+  onlysignal:
+    image: onlysignal:latest
     build: ..
-    container_name: only-signal
+    container_name: onlysignal
     restart: unless-stopped
     # Shares the server's network so the panel can stay on loopback, where nobody
     # else on your network can reach it. The bridge opens no other port.
@@ -19,8 +19,8 @@ services:
     volumes:
       # Both folders must belong to user 1000. The data folder gives full access to
       # your accounts: keep it out of shared folders and backups others can read.
-      - /DATA/AppData/only-signal/config:/app/config/only-signal
-      - /DATA/AppData/only-signal/data:/app/data/only-signal
+      - /DATA/AppData/onlysignal/config:/app/config/onlysignal
+      - /DATA/AppData/onlysignal/data:/app/data/onlysignal
     # The same limits as the Linux service: it handles files from strangers.
     read_only: true
     tmpfs:

@@ -8,9 +8,9 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"only-signal/internal/config"
-	"only-signal/internal/fetch"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/config"
+	"onlysignal/internal/fetch"
+	"onlysignal/internal/i18n"
 )
 
 const defaultCommand = "start" // what a double-click does

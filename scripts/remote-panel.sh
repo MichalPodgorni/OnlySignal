@@ -12,12 +12,12 @@ set -euo pipefail
 host="${1:?usage: $0 user@server}"
 docker="${DOCKER:-docker}"
 port="${LOCAL_PORT:-18377}"
-sock="$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/only-signal-ssh.XXXXXX")"
+sock="$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/onlysignal-ssh.XXXXXX")"
 
 ssh -f -N -M -S "$sock" -o ExitOnForwardFailure=yes -L "127.0.0.1:$port:127.0.0.1:8377" "$host"
 trap 'ssh -S "$sock" -O exit "$host" 2>/dev/null' EXIT
 
-link="$(ssh -S "$sock" "$host" "$docker exec only-signal only-signal url")"
+link="$(ssh -S "$sock" "$host" "$docker exec onlysignal onlysignal url")"
 link="${link/127.0.0.1:8377/127.0.0.1:$port}"
 xdg-open "$link" 2>/dev/null || echo "Open this in your browser: $link"
 read -rp "The panel is open. Press Enter to close it. "

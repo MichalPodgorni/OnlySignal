@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	"only-signal/internal/config"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/config"
+	"onlysignal/internal/i18n"
 )
 
 const day = 24 * time.Hour

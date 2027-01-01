@@ -15,8 +15,8 @@ import (
 	"go.mau.fi/mautrix-telegram/pkg/gotd/telegram/auth/qrlogin"
 	"go.mau.fi/mautrix-telegram/pkg/gotd/tgerr"
 
-	"only-signal/internal/config"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/config"
+	"onlysignal/internal/i18n"
 )
 
 // switchedOn are the networks in the settings, which the panel can add to.

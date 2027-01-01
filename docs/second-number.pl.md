@@ -14,7 +14,7 @@ Bot potrzebuje własnego konta w Signalu, a więc i własnego numeru telefonu. N
 
 ## Zupełnie bez numeru (nowość)
 
-Signal [testuje rejestrację bez numeru telefonu](https://www.privacyguides.org/news/2026/09/16/signal-enables-phone-number-less-registration-in-beta.md) w wersji beta na Androida, za jednorazową opłatą około 3 dolarów. Konto bota zakłada się wtedy na drugim telefonie lub w osobnym profilu użytkownika Androida, a potem łączy przyciskiem „Pokaż kod QR” w panelu. **Nikt jeszcze nie sprawdził tego z only-signal.**
+Signal [testuje rejestrację bez numeru telefonu](https://www.privacyguides.org/news/2026/09/16/signal-enables-phone-number-less-registration-in-beta.md) w wersji beta na Androida, za jednorazową opłatą około 3 dolarów. Konto bota zakłada się wtedy na drugim telefonie lub w osobnym profilu użytkownika Androida, a potem łączy przyciskiem „Pokaż kod QR” w panelu. **Nikt jeszcze nie sprawdził tego z OnlySignal.**
 
 ## Czego unikać
 
@@ -26,7 +26,7 @@ Jeśli go stracisz, następna osoba, która go dostanie, może zarejestrować go
 
 ## Dwa konta Signala na jednym telefonie
 
-Do only-signal nie jest to potrzebne. Jeśli mimo to chcesz je mieć, Signal pozwala na jedno konto w aplikacji, więc potrzebna jest jej druga kopia:
+Do OnlySignal nie jest to potrzebne. Jeśli mimo to chcesz je mieć, Signal pozwala na jedno konto w aplikacji, więc potrzebna jest jej druga kopia:
 
 - **Android:** profil służbowy utworzony w [Shelter](https://f-droid.org/packages/net.typeblog.shelter/) (otwarty kod) albo wbudowana funkcja telefonu, zwykle „Dual Messenger” lub „Klonowanie aplikacji”.
 - **Komputer:** Signal Desktop może działać z drugim profilem: `signal-desktop --user-data-dir="$HOME/.config/Signal-second"`. I tak trzeba go połączyć z telefonem.

@@ -13,8 +13,8 @@ import (
 
 	"maunium.net/go/mautrix/bridgev2"
 
-	"only-signal/internal/front"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/front"
+	"onlysignal/internal/signalcli"
 )
 
 // After a start without internet, signal-cli lists no account. That isn't the same as

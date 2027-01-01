@@ -1,7 +1,7 @@
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 
 build:
-	go build -trimpath -tags goolm -ldflags "-s -w -X main.version=$(VERSION)" -o only-signal ./cmd/only-signal
+	go build -trimpath -tags goolm -ldflags "-s -w -X main.version=$(VERSION)" -o onlysignal ./cmd/onlysignal
 
 test:
 	go vet -tags goolm ./...
@@ -10,7 +10,7 @@ test:
 
 # The finished program, through a whole first setup. Contacts nobody. Linux only.
 smoke: build
-	python3 scripts/smoke.py ./only-signal
+	python3 scripts/smoke.py ./onlysignal
 
 install: build
 	./scripts/install.sh

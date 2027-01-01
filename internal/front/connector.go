@@ -20,8 +20,8 @@ import (
 	"maunium.net/go/mautrix/event"
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 // Connector is the engine's view of Signal for one network.

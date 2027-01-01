@@ -6,8 +6,8 @@ import (
 	"strings"
 	"unicode"
 
-	"only-signal/internal/i18n"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/i18n"
+	"onlysignal/internal/signalcli"
 )
 
 var fullNumber = regexp.MustCompile(`^\+[1-9][0-9]{6,14}$`)

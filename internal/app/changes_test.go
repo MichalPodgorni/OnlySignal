@@ -12,7 +12,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2/status"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 func (r *rig) chatChanges(chat networkid.PortalID, info *bridgev2.ChatInfo) {

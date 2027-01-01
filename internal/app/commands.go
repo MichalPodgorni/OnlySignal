@@ -15,8 +15,8 @@ import (
 	"maunium.net/go/mautrix/bridgev2/status"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/front"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/front"
+	"onlysignal/internal/i18n"
 )
 
 var helpText = i18n.N(`Send these to me:
@@ -526,7 +526,7 @@ func (a *App) whoText(ctx context.Context, room *front.Room) (string, error) {
 
 // callLink makes an unguessable room: knowing the link is what lets someone in.
 func (a *App) callLink() string {
-	return strings.TrimRight(a.Config.CallServer, "/") + "/only-signal-" + strings.ToLower(rand.Text())
+	return strings.TrimRight(a.Config.CallServer, "/") + "/onlysignal-" + strings.ToLower(rand.Text())
 }
 
 func (a *App) sendCallLink(ctx context.Context, room *front.Room) error {

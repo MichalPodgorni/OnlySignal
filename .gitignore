@@ -1,4 +1,4 @@
-/only-signal
+/onlysignal
 /dist/
 *.db
 *.db-wal

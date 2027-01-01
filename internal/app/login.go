@@ -16,7 +16,7 @@ import (
 	"maunium.net/go/mautrix/bridgev2"
 	"maunium.net/go/mautrix/bridgev2/status"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // loginSession walks one network's login steps for the control panel.

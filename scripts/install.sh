@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs only-signal for the current user. No root needed.
+# Installs OnlySignal for the current user. No root needed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,17 +11,15 @@ units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 
 # Also when the source changed since, or an update would install the old program again.
-if [[ ! -x only-signal || -n "$(find cmd internal go.mod go.sum -newer only-signal -print -quit 2>/dev/null)" ]]; then
-  command -v go >/dev/null || { echo "Go is needed to build only-signal: https://go.dev/dl/" >&2; exit 1; }
-  echo "Building only-signal..."
+if [[ ! -x onlysignal || -n "$(find cmd internal go.mod go.sum -newer onlysignal -print -quit 2>/dev/null)" ]]; then
+  command -v go >/dev/null || { echo "Go is needed to build OnlySignal: https://go.dev/dl/" >&2; exit 1; }
+  echo "Building OnlySignal..."
   make build
 fi
 
 mkdir -p "$bin" "$units" "$apps"
-# The service may only write to these two, so they have to exist before it starts.
-config="${XDG_CONFIG_HOME:-$HOME/.config}/only-signal"
-data="${XDG_DATA_HOME:-$HOME/.local/share}/only-signal"
-(umask 077 && mkdir -p "$config" "$data")
+config="${XDG_CONFIG_HOME:-$HOME/.config}/onlysignal"
+data="${XDG_DATA_HOME:-$HOME/.local/share}/onlysignal"
 
 if ! command -v signal-cli >/dev/null && [[ ! -x "$bin/signal-cli" ]]; then
   if [[ "$(uname -sm)" != "Linux x86_64" ]]; then
@@ -41,17 +39,30 @@ if ! command -v signal-cli >/dev/null && [[ ! -x "$bin/signal-cli" ]]; then
   install -m 755 "$found" "$bin/signal-cli"
 fi
 
-install -m 755 only-signal "$bin/only-signal"
-sed "s|^ReadWritePaths=.*|ReadWritePaths=\"$data\" \"$config\"|" packaging/only-signal.service > "$units/only-signal.service"
-chmod 644 "$units/only-signal.service"
-sed "s|^Exec=.*|Exec=\"$bin/only-signal\" open|" packaging/only-signal.desktop > "$apps/only-signal.desktop"
+# Until January 2027 the program was called only-signal. Its settings and accounts move
+# along, but only once it has stopped: two copies of the same accounts can unlink them.
+if [[ -e "$units/only-signal.service" ]]; then
+  systemctl --user disable --now only-signal.service
+fi
+for dir in "$config" "$data"; do
+  old="${dir%/*}/only-signal"
+  if [[ -d "$old" && ! -e "$dir" ]]; then mv "$old" "$dir"; fi
+done
+rm -f "$bin/only-signal" "$units/only-signal.service" "$apps/only-signal.desktop"
+
+# The service may only write to these two, so they have to exist before it starts.
+(umask 077 && mkdir -p "$config" "$data")
+install -m 755 onlysignal "$bin/onlysignal"
+sed "s|^ReadWritePaths=.*|ReadWritePaths=\"$data\" \"$config\"|" packaging/onlysignal.service > "$units/onlysignal.service"
+chmod 644 "$units/onlysignal.service"
+sed "s|^Exec=.*|Exec=\"$bin/onlysignal\" open|" packaging/onlysignal.desktop > "$apps/onlysignal.desktop"
 
 command -v ffmpeg >/dev/null || echo "Tip: install ffmpeg, or voice messages will arrive as plain audio files."
 
 systemctl --user daemon-reload
-systemctl --user enable only-signal.service
-systemctl --user restart only-signal.service
+systemctl --user enable onlysignal.service
+systemctl --user restart onlysignal.service
 
 echo
 echo "Installed and running. Open the control panel with:"
-echo "  $bin/only-signal open"
+echo "  $bin/onlysignal open"

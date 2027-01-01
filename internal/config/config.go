@@ -13,7 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"only-signal/internal/i18n"
+	"onlysignal/internal/i18n"
 )
 
 // AllNetworks lists every network the bridge can carry, in display order.
@@ -44,7 +44,7 @@ type Config struct {
 	File string `yaml:"-"`
 }
 
-const Example = `# only-signal settings. Restart the bridge after changing this file.
+const Example = `# OnlySignal settings. Restart the bridge after changing this file.
 
 # Networks to bridge. Remove a line and that network is never contacted.
 networks:
@@ -58,7 +58,7 @@ networks:
 language: en
 
 # signal-cli program (a name on your PATH, or a full path). On Windows, leave this
-# as it is to use the copy that only-signal downloads.
+# as it is to use the copy that OnlySignal downloads.
 signal_cli: signal-cli
 
 # Address of the local control panel. Only loopback addresses are accepted.
@@ -112,7 +112,19 @@ func DefaultDirs() (configFile, dataDir string, err error) {
 		}
 		data = filepath.Join(home, ".local", "share")
 	}
-	return filepath.Join(cfg, "only-signal", "config.yaml"), filepath.Join(data, "only-signal"), nil
+	return filepath.Join(folder(cfg), "config.yaml"), folder(data), nil
+}
+
+// folder is the program's own folder in parent. Until January 2027 the program was called
+// only-signal, and an update must not leave the accounts behind.
+func folder(parent string) string {
+	dir, old := filepath.Join(parent, "onlysignal"), filepath.Join(parent, "only-signal")
+	if _, err := os.Stat(dir); errors.Is(err, os.ErrNotExist) {
+		if _, err := os.Stat(old); err == nil {
+			return old
+		}
+	}
+	return dir
 }
 
 // Load reads the config file, writing the commented example on first run.

@@ -7,7 +7,7 @@ func desktopNotice(title, text string) {
 	if err != nil {
 		return
 	}
-	c, err := windows.UTF16PtrFromString("only-signal: " + title)
+	c, err := windows.UTF16PtrFromString("OnlySignal: " + title)
 	if err != nil {
 		return
 	}

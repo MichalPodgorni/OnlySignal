@@ -12,7 +12,7 @@ import (
 
 	"maunium.net/go/mautrix/id"
 
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/signalcli"
 )
 
 // strictSignal counts like Signal's server does when it can see who sends: 60 messages

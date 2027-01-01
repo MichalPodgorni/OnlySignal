@@ -7,7 +7,7 @@ import (
 )
 
 // Options after the command used to be ignored without a word, so that
-// "only-signal run --data /somewhere" ran with the usual folder.
+// "onlysignal run --data /somewhere" ran with the usual folder.
 func TestOptionsBeforeAndAfterTheCommand(t *testing.T) {
 	for _, c := range []struct {
 		args    []string
@@ -26,7 +26,7 @@ func TestOptionsBeforeAndAfterTheCommand(t *testing.T) {
 		{[]string{"run", "/x"}, "run", "usual", false, false},
 		{[]string{"tell"}, "tell", "usual", false, false},
 	} {
-		flags := flag.NewFlagSet("only-signal", flag.ContinueOnError)
+		flags := flag.NewFlagSet("onlysignal", flag.ContinueOnError)
 		flags.SetOutput(io.Discard)
 		data := flags.String("data", "usual", "")
 		asJSON := flags.Bool("json", false, "")

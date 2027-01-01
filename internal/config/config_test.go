@@ -28,6 +28,26 @@ func TestFirstStartWritesTheSettingsFile(t *testing.T) {
 	}
 }
 
+// Until January 2027 the program was called only-signal. An update from it must not start
+// over with an empty folder.
+func TestTheOldFolderIsStillFound(t *testing.T) {
+	home := t.TempDir()
+	for _, name := range []string{"XDG_CONFIG_HOME", "XDG_DATA_HOME", "AppData", "LocalAppData"} {
+		t.Setenv(name, home)
+	}
+	for _, c := range []struct{ exists, want string }{
+		{"", "onlysignal"}, {"only-signal", "only-signal"}, {"onlysignal", "onlysignal"},
+	} {
+		if err := os.MkdirAll(filepath.Join(home, c.exists), 0o700); err != nil {
+			t.Fatal(err)
+		}
+		file, data, err := DefaultDirs()
+		if err != nil || data != filepath.Join(home, c.want) || file != filepath.Join(data, "config.yaml") {
+			t.Errorf("with %q: %q, %q, %v", c.exists, file, data, err)
+		}
+	}
+}
+
 func TestMistakesNameTheFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "config.yaml")
 	for _, bad := range []string{"networks: [icq]", "networks: {", "networks: [whatsapp]\ncall_server: ftp://x"} {

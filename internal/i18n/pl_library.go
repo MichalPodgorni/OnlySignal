@@ -6,7 +6,7 @@ package i18n
 // which a test checks. The rest are the ones people are likely to meet.
 var polishLibrary = map[string]string{
 	// Connection states: WhatsApp
-	"Connect failure: 405 client outdated. Bridge must be updated.":                                                                             "WhatsApp nie przyjmuje już tej wersji. Trzeba zaktualizować only-signal.",
+	"Connect failure: 405 client outdated. Bridge must be updated.":                                                                             "WhatsApp nie przyjmuje już tej wersji. Trzeba zaktualizować OnlySignal.",
 	"Connecting to the WhatsApp web servers failed.":                                                                                            "Nie udało się połączyć z serwerami WhatsApp.",
 	"Disconnected from WhatsApp. Trying to reconnect.":                                                                                          "Rozłączono z WhatsApp. Próbuję połączyć ponownie.",
 	"Reconnecting to WhatsApp...":                                                                                                               "Łączę ponownie z WhatsApp...",
@@ -74,7 +74,7 @@ var polishLibrary = map[string]string{
 	"Login process timed out":               "Logowanie trwało zbyt długo",
 	"Connection to WhatsApp was interrupted while waiting for login. Please try again.":        "Połączenie z WhatsApp zerwało się podczas logowania. Spróbuj ponownie.",
 	"Entering code or scanning QR timed out. Please try again.":                                "Czas na wpisanie kodu lub zeskanowanie kodu QR minął. Spróbuj ponownie.",
-	"Got client outdated error while waiting for QRs. The bridge must be updated to continue.": "WhatsApp nie przyjmuje już tej wersji. Trzeba zaktualizować only-signal.",
+	"Got client outdated error while waiting for QRs. The bridge must be updated to continue.": "WhatsApp nie przyjmuje już tej wersji. Trzeba zaktualizować OnlySignal.",
 	"Phone number must be in international format":                                             "Numer telefonu musi zawierać + i kierunkowy kraju",
 	"Phone number too short":                                      "Numer telefonu jest za krótki",
 	"Rate limited by WhatsApp. Try again later.":                  "WhatsApp każe poczekać. Spróbuj później.",

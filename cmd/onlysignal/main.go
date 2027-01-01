@@ -1,4 +1,4 @@
-// Command only-signal brings WhatsApp, Messenger, Instagram, Telegram and Discord chats into Signal.
+// Command onlysignal brings WhatsApp, Messenger, Instagram, Telegram and Discord chats into Signal.
 package main
 
 import (
@@ -21,30 +21,30 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"only-signal/internal/app"
-	"only-signal/internal/config"
-	"only-signal/internal/i18n"
+	"onlysignal/internal/app"
+	"onlysignal/internal/config"
+	"onlysignal/internal/i18n"
 )
 
 var version = "dev"
 
-var usage = i18n.N(`only-signal: your WhatsApp, Messenger, Instagram, Telegram and Discord chats, inside Signal
+var usage = i18n.N(`OnlySignal: your WhatsApp, Messenger, Instagram, Telegram and Discord chats, inside Signal
 
-  only-signal run       start the bridge
-  only-signal open      open the control panel in your browser
-  only-signal status    show whether everything works (--json for programs)
-  only-signal url       print a link to the control panel (works once, for 2 minutes)
-  only-signal tell      send yourself a message from the bot: only-signal tell "Backup done"
-  only-signal version   print the version
+  onlysignal run       start the bridge
+  onlysignal open      open the control panel in your browser
+  onlysignal status    show whether everything works (--json for programs)
+  onlysignal url       print a link to the control panel (works once, for 2 minutes)
+  onlysignal tell      send yourself a message from the bot: onlysignal tell "Backup done"
+  onlysignal version   print the version
 
-On Windows, opening only-signal.exe starts the bridge and the control panel.
+On Windows, opening onlysignal.exe starts the bridge and the control panel.
 
 Options:
 `)
 
 func main() {
 	if err := run(); err != nil {
-		fmt.Fprintln(os.Stderr, "only-signal:", err)
+		fmt.Fprintln(os.Stderr, "onlysignal:", err)
 		beforeExit()
 		os.Exit(1)
 	}
@@ -126,7 +126,7 @@ func parse(flags *flag.FlagSet, args []string) (command, text string, err error)
 	}
 	text = strings.TrimSpace(strings.Join(flags.Args(), " "))
 	if command == "tell" && text == "" {
-		err = i18n.Error("what should I tell you? For example: only-signal tell \"Backup done\"")
+		err = i18n.Error("what should I tell you? For example: onlysignal tell \"Backup done\"")
 	} else if command != "tell" && text != "" {
 		err = i18n.Errorf("don't know what to do with %q", flags.Arg(0))
 	}
@@ -195,7 +195,7 @@ func connectPanel(cfg *config.Config) (*panel, error) {
 		}
 	}
 	if !hmac.Equal([]byte(proof.Proof), []byte(app.Proof(token, challenge))) {
-		return nil, i18n.Errorf("another program is using %s, so it was not trusted. If you just updated only-signal, restart it", cfg.Listen)
+		return nil, i18n.Errorf("another program is using %s, so it was not trusted. If you just updated OnlySignal, restart it", cfg.Listen)
 	}
 	return &panel{client, base, token}, nil
 }
@@ -271,7 +271,7 @@ func serve(cfg *config.Config, started func(*app.App)) error {
 			log.Err(err).Msg("Control panel stopped")
 		}
 	}()
-	fmt.Fprintln(os.Stderr, i18n.T("only-signal is running. Open the control panel with: only-signal open"))
+	fmt.Fprintln(os.Stderr, i18n.T("OnlySignal is running. Open the control panel with: onlysignal open"))
 	started(a)
 	err = a.Run(ctx)
 	_ = srv.Close()

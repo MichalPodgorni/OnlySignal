@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img">
-  <title>only-signal</title>
+  <title>OnlySignal</title>
   <clipPath id="bubble"><path d="M68 16H188A56 56 0 0 1 244 72V146A56 56 0 0 1 188 202H114L67 239A7 7 0 0 1 56 234V201A56 56 0 0 1 12 146V72A56 56 0 0 1 68 16Z"/></clipPath>
   <g clip-path="url(#bubble)">
     <path fill="#e8512f" d="M0 0h256v154H0z"/>

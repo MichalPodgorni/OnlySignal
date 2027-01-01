@@ -22,9 +22,9 @@ import (
 	"maunium.net/go/mautrix/bridgev2/simplevent"
 	"maunium.net/go/mautrix/event"
 
-	"only-signal/internal/config"
-	"only-signal/internal/front"
-	"only-signal/internal/signalcli"
+	"onlysignal/internal/config"
+	"onlysignal/internal/front"
+	"onlysignal/internal/signalcli"
 )
 
 // This plays many random minutes with the bridge: several chats at once, contacts and the
@@ -469,7 +469,7 @@ func (w *world) crash() {
 	close(w.line.cut)
 	found := func() (files map[string]os.FileInfo, state string) {
 		files = map[string]os.FileInfo{}
-		for _, name := range []string{"only-signal.db", "only-signal.db-wal", w.name + ".db", w.name + ".db-wal"} {
+		for _, name := range []string{"onlysignal.db", "onlysignal.db-wal", w.name + ".db", w.name + ".db-wal"} {
 			if info, err := os.Stat(filepath.Join(w.cfg.DataDir, name)); err == nil {
 				files[name] = info
 				state += fmt.Sprint(name, info.Size(), info.ModTime().UnixNano())

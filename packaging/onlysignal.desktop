@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=only-signal
+Name=OnlySignal
 Comment=Control panel for your Signal bridge
 Comment[pl]=Panel sterowania mostkiem do Signala
-Exec=only-signal open
+Exec=onlysignal open
 Icon=preferences-system-privacy
 Categories=Network;InstantMessaging;
